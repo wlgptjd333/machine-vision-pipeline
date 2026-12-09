@@ -1,6 +1,7 @@
-# Subject 9 Machine Vision
+# Machine Vision Pipeline
 
-OpenCV 기반 제조 머신비전 검사기술을 단계적으로 학습하는 프로젝트입니다.
+OpenCV로 제조 라인 외관 검사를 단계별로 만들어 본 프로젝트입니다.
+ROI 설계에서 시작해 규칙 기반 판정, OCR, 이상 탐지, FastAPI 대시보드까지 10단계로 쌓았습니다.
 
 ---
 
@@ -76,7 +77,7 @@ ROI 설정
 | 병뚜껑 한 장 (`03`) | (170, 120, 470, 450) | ROI (330, 300, 3) — `sample01` 뚜껑 전체 포함 |
 | 병뚜껑 여러 장 (`04`) | (170, 120, 470, 490) | 5 / 5 처리. 1차(y2=450)는 `sample02` 뚜껑 아래가 잘려 아래쪽 여유 추가 |
 | 저장 영상 (`05`·`06`) | (430, 90, 760, 260) | 1280×720, 24 FPS, 240 Frame → 8장 저장. Frame 30은 병이 들어오는 중이라 실패 |
-| 스마트폰 실시간 (`07`·`08`) | 마우스 선택 | 스마트폰·Wi-Fi 필요 — 코드만 준비. 강사 결과 예시 `outputs/live_roi/cap_*_reference.jpg` |
+| 스마트폰 실시간 (`07`·`08`) | 마우스 선택 | 스마트폰·Wi-Fi 필요 — 코드만 준비. 참고 결과 예시 `outputs/live_roi/cap_*_reference.jpg` |
 | Mini Challenge (왕관 뚜껑) | v1 (500, 110, 740, 230) → v2 (430, 90, 760, 260) | v1은 Frame 60에서 뚜껑 왼쪽이 잘림 → v2에서 해결 |
 
 자세한 관찰과 판단: [`reports/day01_problem_definition.md`](reports/day01_problem_definition.md) ·
@@ -112,7 +113,7 @@ Jupyter: `./jupyter.sh` (또는 `jupyter notebook --no-browser --port=8888`)
 1일차에 설정한 ROI를 이용하여
 촬영조건과 영상 품질이 검사 결과에 어떤 영향을 주는지 확인했다.
 
-기준 이미지: 강사 제공 `samples/day02/cap_on_reference.jpg` (1일차 17절 실시간 ROI 결과 대신 사용)
+기준 이미지: 제공된 `samples/day02/cap_on_reference.jpg` (1일차 17절 실시간 ROI 결과 대신 사용)
 
 ### 실습 내용
 
@@ -127,7 +128,7 @@ Jupyter: `./jupyter.sh` (또는 `jupyter notebook --no-browser --port=8888`)
 | `src/15_threshold_otsu.py` | Threshold 80·120·160 / Otsu | 80·160은 실패, Otsu가 118을 자동 선택 |
 | `src/16_preprocess_compare.py` | 전처리 전·후 Otsu 비교 | Gaussian + Otsu가 가장 깨끗함, CLAHE + Otsu는 조각이 늘어남 |
 | `src/17_day02_challenge.py` | Mini Challenge | 전처리 미사용 + 3일차 추가 확인 (아래) |
-| `roi_temp/crop_challenge.py` | 원본 challenge 사진(4000×3000)을 마우스로 ROI 자르기 | 강사 제공 ROI 결과(943×897)를 사용 |
+| `roi_temp/crop_challenge.py` | 원본 challenge 사진(4000×3000)을 마우스로 ROI 자르기 | 제공된 ROI 결과(943×897)를 사용 |
 
 ### 핵심 결과
 
@@ -187,7 +188,7 @@ ROI Image → Gray → Threshold / Otsu → Binary Image → Morphology → Cont
 | `src/21_cap_rule.py` | 중간값 Candidate Threshold로 OK / NG | Threshold 0.560, 기준 2장 맞음 (성능 아님) |
 | `src/22_cap_batch_test.py` | 640×480 새 촬영 6장 Batch → `reports/day03_inspection_results.csv` | 기준 001 → Threshold 0.361, Test 4장 4/4 (cap_off_003 여유 0.044) |
 | `src/23_day03_challenge.py` | Mini Challenge — 빨간 왕관 뚜껑 HSV Mask | 0.094 vs 0.003, Threshold 0.048, 4/4 |
-| `21_cap_rule_review.ipynb` | `21_cap_rule.py` Jupyter 리뷰 (강사 리뷰 노트) | 69셀 실행 |
+| `21_cap_rule_review.ipynb` | `21_cap_rule.py` Jupyter 리뷰 (리뷰 노트) | 69셀 실행 |
 
 ### 병뚜껑 Rule 실습
 
@@ -260,7 +261,7 @@ GrabCut(25)과 MeanShift(26)는 별도 실험 — 위 Pipeline에 연결하지 �
 | `src/31_day04_compare.py` | 네 방법 결과 통합 | `reports/day04_rotation_compare.csv` |
 | `src/32_day04_challenge.py` | Mini Challenge — SIFT + Homography 선택 | `reports/day04_method_selection.md` |
 
-### 주요 결과 (강사 교재 수치와 동일)
+### 주요 결과 (참고 자료 수치와 동일)
 
 | 조건 | Template Score | ORB Good | SIFT Good | Inlier (Ratio) |
 |---|---:|---:|---:|---|
@@ -359,7 +360,7 @@ day05_logo_features.py  측정 공통 함수 (read_image / prepare_reference / m
 
 ### Mini Challenge
 
-다른 제품 사진(Reference 1 + Calibration 6 + Test 4)이 필요해서 아직 진행하지 않음 — `src/39_day05_mini_challenge.py`는 교재 기본 틀 그대로.
+다른 제품 사진(Reference 1 + Calibration 6 + Test 4)이 필요해서 아직 진행하지 않음 — `src/39_day05_mini_challenge.py`는 기본 틀 그대로.
 
 ### 핵심 결과 파일
 
@@ -402,7 +403,7 @@ Day 06 — OCR 기반 제조 문자·코드 검사
 - PSM: 7
 - Whitelist: 0123456789
 - Pattern: ^[0-9]{13}$
-- ROI: 교재에 적힌 좌표 사용 (41번은 마우스 선택 대신 좌표를 넣어 실행)
+- ROI: 참고 자료의 좌표 사용 (41번은 마우스 선택 대신 좌표를 넣어 실행)
 
 ### 전처리 비교
 
@@ -452,7 +453,7 @@ MVTec AD bottle (이미지는 저장소에 올리지 않음)
 - Pretrained ResNet18 (ImageNet, Weight는 학습하지 않음)
 - Feature Layer: layer3
 - Normal Reference: Normal Train 167장의 Feature 평균
-- Threshold: 0.067458 (Normal Validation 42장의 95 Percentile, 교재 0.067469)
+- Threshold: 0.067458 (Normal Validation 42장의 95 Percentile, 참고값 0.067469)
 - Rule Version: day07-anomaly-v1.0
 
 ### Test Result
@@ -495,7 +496,7 @@ Day 08 — Zero-shot · One-shot · Few-shot · Defect Generation
 
 ## Day 08 — Low-Data Inspection
 
-> 수업 전에 미리 만든 결과. 강사님이 교재를 수정하면 다시 확인해야 함.
+> 참고 자료 기준 결과. 자료가 바뀌면 다시 확인 필요.
 
 ### One-shot
 
@@ -529,7 +530,7 @@ Day 08 — Zero-shot · One-shot · Few-shot · Defect Generation
 
 ### Mini Challenge
 
-아직 진행하지 않음 — 교재에 완성 코드가 없고 직접 작성하는 실습
+아직 진행하지 않음 — 완성 코드 없이 직접 작성해야 하는 단계
 
 ### 주요 결과 파일
 
@@ -547,7 +548,7 @@ One-shot, Few-shot, Anomaly Detection, Defect Generation 등의 후보 방법을
 
 ## Day 09 — MLOps / Hybrid
 
-> Day 08과 마찬가지로 수업 전에 미리 만든 결과. Mini Challenge는 미실행.
+> Mini Challenge는 미실행.
 
 - Version Manifest: reports/day09/version_manifest.json
 - Day08 Audit: 같은 Query 20장, 저장된 Metric 일치
@@ -559,7 +560,7 @@ One-shot, Few-shot, Anomaly Detection, Defect Generation 등의 후보 방법을
 
 ## Day 10 — Machine Vision Service
 
-> 수업 전에 미리 만든 결과. PC 브라우저에서 확인했고 Mobile·Tablet 접속은 시험하지 않음.
+> PC 브라우저에서 확인했고 Mobile·Tablet 접속은 시험하지 않음.
 
 ### Architecture
 
