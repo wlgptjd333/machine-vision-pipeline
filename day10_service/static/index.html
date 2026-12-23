@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="교과 9 · 10일차: 제조 문자 OCR 검사 웹 대시보드">
+  <meta name="description" content="제조 문자 OCR 검사 웹 대시보드">
   <title>제조 문자 OCR 검사 | Machine Vision Dashboard</title>
   <link rel="stylesheet" href="/static/style.css">
   <script defer src="/static/app.js"></script>
@@ -11,7 +11,7 @@
 <body>
   <div class="app-shell">
     <header class="page-header">
-      <div class="brand-line"><span class="brand-icon" aria-hidden="true">▣</span><span>VISION AI · 교과 9 / 10일차</span></div>
+      <div class="brand-line"><span class="brand-icon" aria-hidden="true">▣</span><span>MACHINE VISION INSPECTION</span></div>
       <div class="heading-row">
         <div>
           <h1>제조 문자 OCR 검사 대시보드</h1>
@@ -43,7 +43,7 @@
             </div>
             <span class="tag neutral">기존 샘플 검사</span>
           </div>
-          <p class="helper">6일차에서 준비한 제품 이미지를 선택합니다. 이미지는 서버에 저장되어 있으며 새로운 파일을 업로드하지 않습니다.</p>
+          <p class="helper">Day 06에서 준비한 제품 이미지를 선택합니다. 이미지는 서버에 저장되어 있으며 새로운 파일을 업로드하지 않습니다.</p>
           <label for="sampleSelect" class="field-label">검사 이미지 파일</label>
           <div class="controls">
             <select id="sampleSelect" aria-describedby="fileHelp"><option value="">제품 목록을 불러오는 중…</option></select>
@@ -57,7 +57,7 @@
             </div>
             <figcaption id="selectedFileName">선택된 이미지 없음</figcaption>
           </figure>
-          <div class="info-note"><strong>검사 대상</strong><span>인쇄된 SN(일련번호) · Tesseract OCR · 6일차 확정 검사 규칙(Frozen Rule)</span></div>
+          <div class="info-note"><strong>검사 대상</strong><span>인쇄된 SN(일련번호) · Tesseract OCR · Day 06 확정 검사 규칙(Frozen Rule)</span></div>
         </section>
 
         <section class="card result-card" aria-labelledby="resultHeading">
@@ -127,7 +127,7 @@
         </div>
       </section>
     </main>
-    <footer class="footer">교과 9 · 10일차 | Day06 Frozen OCR Rule → FastAPI → Web Dashboard <a href="/docs" target="_blank" rel="noopener noreferrer">API 문서 (Swagger) ↗</a></footer>
+    <footer class="footer">Day06 Frozen OCR Rule → FastAPI → Web Dashboard <a href="/docs" target="_blank" rel="noopener noreferrer">API 문서 (Swagger) ↗</a></footer>
   </div>
 </body>
 </html>

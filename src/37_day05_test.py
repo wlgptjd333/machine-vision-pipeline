@@ -571,7 +571,7 @@ def annotate_result(
 #
 # 무엇을 하나요?
 # - main() 함수를 정의합니다.
-# - 이전 실습에서 저장한 JSON이 있는지 확인합니다.
+# - 이전 단계에서 저장한 JSON이 있는지 확인합니다.
 # - JSON을 Python 딕셔너리로 읽습니다.
 # - 사용할 Rule 버전과 Threshold를 출력합니다.
 #

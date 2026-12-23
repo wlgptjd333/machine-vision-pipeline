@@ -103,7 +103,7 @@ cv2.setMouseCallback(
 
 print()
 print("===================================")
-print("스마트폰 실시간 ROI 실습")
+print("스마트폰 실시간 ROI")
 print("===================================")
 print("마우스 드래그 : ROI 선택")
 print("r            : ROI 다시 선택")

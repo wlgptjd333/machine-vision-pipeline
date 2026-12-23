@@ -296,7 +296,7 @@ def classify_error(
 # - Pandas로 CSV를 읽습니다.
 # - 전체 이미지 개수와 실제 OK/NG 개수를 확인합니다.
 #
-# 이번 수업에서 예상하는 데이터:
+# 여기서 예상하는 데이터:
 # OK 6장 + NG 6장 = 총 12장
 #
 # pd.read_csv():
@@ -792,7 +792,7 @@ def main():
     # 선택된 Inlier Ratio 기준값
     #
     # 왜 필요한가요?
-    # 다음 실습에서 실제 사용할 Baseline Rule을
+    # 다음 단계에서 실제 사용할 Baseline Rule을
     # 결정할 때 검토할 후보를 확인하기 위해서입니다.
     #
     # 주의:

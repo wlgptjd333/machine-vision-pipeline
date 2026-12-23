@@ -1,10 +1,10 @@
-"""3일차 Mini Challenge — 유리병 왕관 뚜껑(빨간색) 있음 / 없음 검사
+"""Day 03 Mini Challenge — 유리병 왕관 뚜껑(빨간색) 있음 / 없음 검사
 
-검사 대상: 1일차 sample.mp4의 갈색 유리병 입구 ROI (06_video_roi.py 결과)
+검사 대상: Day 01 sample.mp4의 갈색 유리병 입구 ROI (06_video_roi.py 결과)
   ok_01 = frame_00090 (뚜껑 있음)   ng_01 = frame_00210 (뚜껑 없음)  → Rule을 만든 이미지
   ok_02 = frame_00060 (뚜껑 있음)   ng_02 = frame_00240 (뚜껑 없음)  → Rule을 고정한 뒤 확인한 이미지
 
-1일차 가설: "병 입구 ROI에서 빨간색 비율을 재면 뚜껑 유무를 구분할 수 있다"를 확인한다.
+Day 01 가설: "병 입구 ROI에서 빨간색 비율을 재면 뚜껑 유무를 구분할 수 있다"를 확인한다.
 """
 from pathlib import Path
 

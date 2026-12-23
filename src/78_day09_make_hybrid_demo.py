@@ -63,7 +63,7 @@ if not merged["one_shot_file"].eq(merged["few_shot_file"]).all():
     raise RuntimeError("같은 ID인데 이미지 경로가 다릅니다. Day08 결과를 확인하세요.")
 
 if len(merged) != 20:
-    raise RuntimeError(f"이번 수업은 공통 이미지 20장을 사용합니다. 현재 {len(merged)}장")
+    raise RuntimeError(f"공통 이미지 20장을 사용합니다. 현재 {len(merged)}장")
 
 merged = merged.sort_values("sample_id").reset_index(drop=True)
 inputs = pd.DataFrame({

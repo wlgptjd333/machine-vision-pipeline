@@ -39,10 +39,10 @@ STATIC_DIR = (
 
 
 app = FastAPI(
-    title="Subject9 Machine Vision Service",
+    title="Machine Vision Inspection Service",
     version="1.0.0",
     description=(
-        "Day10 FastAPI + Web Dashboard Practice"
+        "OCR inspection API and web dashboard"
     ),
 )
 
@@ -73,7 +73,7 @@ def health():
     return {
         "status": "ok",
         "service":
-            "Subject9 Machine Vision Service",
+            "Machine Vision Inspection Service",
     }
 
 

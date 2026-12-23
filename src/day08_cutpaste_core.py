@@ -516,7 +516,7 @@ def generate_synthetic_set(
     # ----------------------------------------------
     # ⑤-1. 정상 이미지 목록 불러오기
     #
-    #       이번 실습에서는 정상 이미지 10장
+    #       여기서는 정상 이미지 10장
     # ----------------------------------------------
     normal_files = sorted(
         Path(normal_dir).glob("*.png")
@@ -525,7 +525,7 @@ def generate_synthetic_set(
     # ----------------------------------------------
     # ⑤-2. 결함 원본 이미지 목록 불러오기
     #
-    #       이번 실습에서는 broken_small 2장
+    #       여기서는 broken_small 2장
     # ----------------------------------------------
     defect_files = sorted(
         Path(defect_image_dir).glob("*.png")

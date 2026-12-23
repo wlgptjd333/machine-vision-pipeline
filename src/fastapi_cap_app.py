@@ -245,7 +245,7 @@ async def lifespan(_: FastAPI):
     state.stop()
 
 
-app = FastAPI(title="교과 9 병뚜껑 실시간 검사", lifespan=lifespan)
+app = FastAPI(title="병뚜껑 실시간 검사", lifespan=lifespan)
 
 
 # ⑬ HTTP 요청 Body 검증(Pydantic)

@@ -78,12 +78,12 @@ for name, trial in trials.items():
     cv2.imwrite(str(trial_dir / f"{name}_otsu.jpg"), trial_otsu)
     print(f"시도 {name:10s} Otsu={otsu_value:5.1f} 흰색 비율={(trial_otsu > 0).mean():.1%}")
 
-# 4. 최종 선택: 전처리 미사용 (3일차 추가 확인)
+# 4. 최종 선택: 전처리 미사용 (Day 03 추가 확인)
 #    - beta: 전체를 같은 양만큼 밝히므로 Otsu 값만 111→151로 바뀌고 결과 Binary는 원본과 동일
 #    - gamma: 조각 수는 줄지만 배경도 함께 흰색으로 남아 분리가 좋아지지 않음
 #    - CLAHE 2.0 이상: 병뚜껑 표면 Texture가 강조되어 병뚜껑 내부가 흑백 점으로 부서짐
 #    → 어떤 전처리도 병뚜껑-배경 분리를 개선하지 못함. 원인은 화질이 아니라 촬영조건(밝은 배경)
-#    → 원본을 그대로 쓰고, 항상 분리되는 어두운 경계선(뚜껑-링 틈, 병목)은 3일차 Contour에서 확인
+#    → 원본을 그대로 쓰고, 항상 분리되는 어두운 경계선(뚜껑-링 틈, 병목)은 Day 03 Contour에서 확인
 result = image.copy()
 
 

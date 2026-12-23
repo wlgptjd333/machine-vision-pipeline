@@ -1,11 +1,11 @@
 # Day 03 Rule 분석
 
-데이터: 강사 제공 기준 이미지(`samples/day03/reference`, 1일차 17절 실시간 ROI)와
-640×480 조건으로 다시 찍은 `cap_on` 3장 · `cap_off` 3장(`samples/day03/cap_on|cap_off`, 디스코드 10/27 `cap_on.zip` = GitHub `3일차 데이터 이미지/day03`).
+데이터: 제공받은 예제 기준 이미지(`samples/day03/reference`)와
+640×480 조건으로 다시 찍은 `cap_on` 3장 · `cap_off` 3장(`samples/day03/cap_on|cap_off`).
 
 ---
 
-## 병뚜껑 Rule 실습 (18~22)
+## 병뚜껑 Rule (18~22)
 
 ### Morphology (18) — Kernel 비교
 
@@ -58,13 +58,13 @@
 
 ## 1. 검사 문제
 
-검사 대상: 갈색 유리병 입구의 빨간 왕관 뚜껑 (1일차 `sample.mp4` → `06_video_roi.py` ROI)
+검사 대상: 갈색 유리병 입구의 빨간 왕관 뚜껑 (Day 01 `sample.mp4` → `06_video_roi.py` ROI)
 
 정상 상태: 빨간 왕관 뚜껑이 닫혀 있음 (`ok_01` = frame 90, `ok_02` = frame 60)
 
 불량 상태: 뚜껑 없이 투명 유리 입구만 보임 (`ng_01` = frame 210, `ng_02` = frame 240)
 
-> 직접 촬영 대신 1일차 영상 Frame을 사용했다. 1일차 Mini Challenge에서 세운 가설("빨간색 비율로 구분")을 확인하는 목적.
+> 직접 촬영 대신 Day 01 영상 Frame을 사용했다. Day 01 Mini Challenge에서 세운 가설("빨간색 비율로 구분")을 확인하는 목적.
 
 ## 2. 사용한 처리
 
@@ -76,7 +76,7 @@ HSV
 → Contour (ROI의 0.1% 미만 제외)
 → 가장 큰 빨간 덩어리의 면적 비율
 
-병뚜껑 실습과 달리 **Gray·Otsu가 아니라 HSV**를 썼다 — 투명 유리·흰 배경 vs 빨간 뚜껑은 밝기보다 색이 차이를 만든다.
+병뚜껑 Rule과 달리 **Gray·Otsu가 아니라 HSV**를 썼다 — 투명 유리·흰 배경 vs 빨간 뚜껑은 밝기보다 색이 차이를 만든다.
 
 ## 3. 선택한 Feature
 
@@ -120,6 +120,6 @@ NG Reason: `NG_RED_CAP_AREA`
 
 실패할 수 있는 조건:
 - 뚜껑 색이 빨강이 아닌 제품 (Hue 범위를 다시 정해야 함)
-- 손·병따개가 뚜껑을 가리는 Frame (1일차 frame 150 같은 경우)
+- 손·병따개가 뚜껑을 가리는 Frame (Day 01 frame 150 같은 경우)
 - 조명이 바뀌어 채도(S)가 80 아래로 떨어질 때
 - 배경에 빨간 물체가 ROI 안으로 들어올 때

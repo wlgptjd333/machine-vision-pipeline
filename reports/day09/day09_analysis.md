@@ -1,4 +1,4 @@
-# Day09 실습 결과 분석
+# Day09 결과 분석
 
 ## 1. Version / Lineage
 - Git Commit: `reports/day09/version_manifest.json`의 `git_commit` 참고
@@ -35,7 +35,7 @@
 - 실제 현장 적용 전 추가로 검증할 내용: 이 20장은 비교용이므로 정책을 고르면 별도 최종 Test가 필요하다. 놓치면 안 되는 검사면 OR 쪽을 우선 검토한다.
 
 ## 6. Mini Challenge
-- 진행하지 않음 (`src/day09_mini_drift.py`는 교재 틀만 있음)
+- 진행하지 않음 (`src/day09_mini_drift.py`는 기본 틀만 있음)
 
 ## 7. 오늘의 결론
 - 재현 가능한 검사 실험에 필요한 기록: 데이터 Fingerprint, Config, Artifact Hash, 결과 파일, Git Commit

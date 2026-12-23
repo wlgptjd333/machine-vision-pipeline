@@ -11,9 +11,9 @@ from pathlib import Path
 
 
 # ==================================================
-# ② 원본 및 실습용 데이터 경로 설정
+# ② 원본 및 실험용 데이터 경로 설정
 #    → 원본 데이터는 original/bottle에 보존
-#    → 실습용 데이터는 samples/day07에 생성
+#    → 실험용 데이터는 samples/day07에 생성
 #    → 정상 데이터의 80%를 Train으로 사용
 # ==================================================
 RAW_ROOT = Path(
@@ -45,7 +45,7 @@ if not RAW_ROOT.exists():
 
 
 # ==================================================
-# ④ 이전에 생성한 실습용 폴더 초기화
+# ④ 이전에 생성한 실험용 폴더 초기화
 #    → 이전 실행 결과를 삭제하고 다시 준비
 #    → original 폴더는 삭제하지 않음
 # ==================================================
@@ -66,7 +66,7 @@ for directory in generated_dirs:
 
 
 # ==================================================
-# ⑤ 실습에서 사용할 폴더 생성
+# ⑤ 사용할 폴더 생성
 #    → train      : 정상 기준 생성용
 #    → validation : Threshold 결정용
 #    → test       : 최종 검사 및 성능 평가용
@@ -231,7 +231,7 @@ for defect_name in defect_names:
         / defect_name
     )
 
-    # 실습용 이상 이미지 폴더
+    # 실험용 이상 이미지 폴더
     destination = (
         test_anomaly_dir
         / defect_name
@@ -267,7 +267,7 @@ for defect_name in defect_names:
         / defect_name
     )
 
-    # 실습용 Mask 저장 폴더
+    # 실험용 Mask 저장 폴더
     destination = (
         ground_truth_dir
         / defect_name

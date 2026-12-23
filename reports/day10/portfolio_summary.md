@@ -40,7 +40,7 @@ Machine Vision Inspection Service
 
 ## 현재 한계
 
-Server에 저장된 Sample 이미지를 선택하여 검사한다. 6일차 환경 변화 테스트의 Blur·Tilt·Glare 실패는 그대로 남아 있다.
+Server에 저장된 Sample 이미지를 선택하여 검사한다. Day 06 환경 변화 테스트의 Blur·Tilt·Glare 실패는 그대로 남아 있다.
 
 ## 다음 확장
 

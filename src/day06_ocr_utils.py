@@ -20,7 +20,7 @@
 # Python에서 Tesseract OCR Engine을 호출합니다.
 #
 # 왜 필요한가요?
-# 이후 여러 OCR 실습에서 공통으로 사용할 기능을
+# 이후 여러 OCR 단계에서 공통으로 사용할 기능을
 # 하나의 Python 파일에 모아 두기 위해서입니다.
 # --------------------------------------------------
 
@@ -50,17 +50,17 @@ import pytesseract
 #
 # 예:
 #
-# subject9_machinevision/
+# machine-vision-pipeline/
 # ├── src/
 # │   └── day06_ocr_utils.py
 # └── configs/
 #     └── day06_ocr_rules.json
 #
 # DEFAULT_RULES_PATH:
-# 41번 실습에서 저장한 OCR 설정 JSON 경로입니다.
+# 41번 단계에서 저장한 OCR 설정 JSON 경로입니다.
 #
 # 왜 필요한가요?
-# 이후 OCR 실습에서 동일한 JSON 설정을
+# 이후 OCR 단계에서 동일한 JSON 설정을
 # 반복해서 사용하기 위해서입니다.
 # --------------------------------------------------
 
@@ -569,14 +569,14 @@ def preprocess_for_ocr(
 # ocr_psm:
 # Tesseract Page Segmentation Mode
 #
-# 이번 실습:
+# 이번 단계:
 # PSM = 7
 # → 입력 이미지가 한 줄짜리 문자라고 지정
 #
 # whitelist:
 # 인식할 문자 종류를 제한합니다.
 #
-# 이번 실습:
+# 이번 단계:
 # 0123456789
 # → 숫자만 허용
 #

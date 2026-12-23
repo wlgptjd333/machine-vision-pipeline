@@ -40,7 +40,7 @@ challenge_files = [
 # --------------------------------------------------
 
 # 실제 재촬영 이미지는 위치·회전·거리·기울기가 함께 달라질 수 있다.
-# 4일차 비교에서 rot15 / scale90까지 위치를 찾은 방법은
+# Day 04 비교에서 rot15 / scale90까지 위치를 찾은 방법은
 # SIFT + Homography였으므로 이 방법을 선택한다.
 selected_method = "SIFT_HOMOGRAPHY"
 

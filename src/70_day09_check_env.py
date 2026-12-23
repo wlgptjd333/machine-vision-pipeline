@@ -18,7 +18,7 @@ HISTORY_FILES = [
 
 
 # --------------------------------------------------
-# 2. Day09 핵심 실습에 필요한 필수 파일
+# 2. Day09 실행에 필요한 필수 파일
 # --------------------------------------------------
 REQUIRED_FILES = [
     # Day05
@@ -349,7 +349,7 @@ print("Anomaly:", anomaly_count)
 
 if normal_count != 10 or anomaly_count != 10:
     raise RuntimeError(
-        "Day08 Common Query는 현재 수업 기준 "
+        "Day08 Common Query는 현재 기준 "
         "Normal 10장 + Anomaly 10장을 예상합니다."
     )
 
