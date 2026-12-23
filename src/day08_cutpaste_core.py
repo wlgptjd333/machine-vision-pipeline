@@ -338,7 +338,7 @@ def paste_patch(
     # ④-9. 결함을 붙일 X축 범위 설정
     #
     #       MVTec bottle은 제품이 중앙에 있으므로
-    #       예제용 Baseline에서는 중앙 영역 우선
+    #       Baseline에서는 중앙 영역 우선
     #
     #       x_min : 이미지 너비의 25% 위치
     #       x_max : 이미지 너비의 75%에서
