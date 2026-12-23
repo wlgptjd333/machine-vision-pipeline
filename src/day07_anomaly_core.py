@@ -278,7 +278,7 @@ def make_heatmap_overlay(
 
 # ==================================================
 # ⑩ 저장된 Normal Reference 불러오기
-#    → 이전 실습에서 만든 정상 기준을 읽음
+#    → 이전 단계에서 만든 정상 기준을 읽음
 #    → reference_vector / reference_map 반환
 # ==================================================
 def load_reference(

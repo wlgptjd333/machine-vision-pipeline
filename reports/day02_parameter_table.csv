@@ -29,4 +29,4 @@ challenge.jpg,dim + bright background,Gamma,gamma=2.0,Binary 조각 수 584→29
 challenge.jpg,dim + bright background,CLAHE,clipLimit=1.0,변화 거의 없음,변화 거의 없음,no
 challenge.jpg,dim + bright background,CLAHE,clipLimit=2.0,병뚜껑 홈이 강조됨,병뚜껑 내부가 흑백 점으로 부서짐(조각 2929),no
 challenge.jpg,dim + bright background,CLAHE,clipLimit=3.0,병뚜껑 홈이 가장 강조됨,병뚜껑 내부가 더 부서짐(조각 3855),no
-challenge.jpg,dim + bright background,None (최종 선택),-,원본 유지,병뚜껑과 배경이 함께 흰색 → 3일차에서 경계선·Contour로 확인,partly
+challenge.jpg,dim + bright background,None (최종 선택),-,원본 유지,병뚜껑과 배경이 함께 흰색 → 3단계에서 경계선·Contour로 확인,partly
