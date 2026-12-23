@@ -245,7 +245,7 @@ async def lifespan(_: FastAPI):
     state.stop()
 
 
-app = FastAPI(title="교과 9 병뚜껑 실시간 검사", lifespan=lifespan)
+app = FastAPI(title="병뚜껑 실시간 검사", lifespan=lifespan)
 
 
 # ⑬ HTTP 요청 Body 검증(Pydantic)
@@ -276,7 +276,7 @@ def connect_camera(body: CameraRequest):
     if parts.scheme not in ("http", "https") or not parts.hostname:
         raise HTTPException(400, "http(s)://IP:PORT/video 형식으로 입력하세요.")
     if parts.username or parts.password:
-        raise HTTPException(400, "사용자 인증이 없는 교육용 IP Webcam 주소만 사용하세요.")
+        raise HTTPException(400, "사용자 인증이 없는 예제용 IP Webcam 주소만 사용하세요.")
     try:
         addr = ipaddress.ip_address(parts.hostname)
         if not (addr.is_private or addr.is_loopback):
