@@ -54,7 +54,7 @@
   </section>
   <div class="columns">
     <section class="panel">
-      <h2>병뚜껑이 있어야 하는 영역을 드래그하세요</h2>
+      <h2>병뚜껑 자리를 드래그로 선택</h2>
       <div class="stage">
         <img id="video" src="/stream.mjpg" alt="스마트폰 카메라 실시간 영상">
         <canvas id="selection" aria-label="ROI 선택 화면"></canvas>
@@ -62,13 +62,13 @@
       <div class="controls" style="margin-top:12px;">
         <button id="reset-roi" class="secondary" type="button">ROI 다시 선택</button>
       </div>
-      <p class="hint">고른 자리를 계속 검사합니다.</p>
+      <p class="hint">선택한 자리를 계속 검사</p>
     </section>
     <aside class="panel">
       <h2>검사 결과</h2>
       <div class="status-box" aria-live="polite">
         <div id="decision">대기</div>
-        <div id="meaning">카메라와 ROI를 준비하세요.</div>
+        <div id="meaning">카메라 연결과 ROI 선택 필요</div>
       </div>
       <dl>
         <dt>카메라 상태</dt><dd id="camera-state">NOT_CONNECTED</dd>
@@ -78,7 +78,7 @@
         <dt>불량 기준 Ratio</dt><dd id="off-ratio">-</dd>
         <dt>ROI 설정</dt><dd id="roi-state">미설정</dd>
       </dl>
-      <div class="note">병이 선택한 자리를 벗어나면 잘못 판정할 수 있습니다.</div>
+      <div class="note">병이 자리를 벗어나면 오판정 가능</div>
     </aside>
   </div>
 </main>
@@ -147,7 +147,7 @@
     dragging = false;
     const rect = rectangle(start, pointFromEvent(e));
     if (rect.x2 - rect.x1 < 0.03 || rect.y2 - rect.y1 < 0.03) {
-      $('notice').textContent = 'ROI가 너무 작습니다. 병뚜껑 영역을 넓게 드래그하세요.';
+      $('notice').textContent = 'ROI가 너무 작음, 더 넓게 선택';
       drawSelection(); return;
     }
     try {
@@ -164,20 +164,20 @@
     try {
       await jsonPost('/api/camera', {url});
       selected = null; drawSelection();
-      $('notice').textContent = '카메라 연결을 시도합니다. 영상이 나오면 ROI를 선택하세요.';
+      $('notice').textContent = '카메라 연결 중, 영상이 나오면 ROI 선택';
     } catch(err) { $('notice').textContent = err.message; }
   };
   $('reload-rule').onclick = async () => {
     try {
       const r = await requestJson('/api/reload-rule', {method:'POST'});
-      $('notice').textContent = 'Rule을 다시 읽었습니다. 기준값: ' + r.threshold.toFixed(3);
+      $('notice').textContent = 'Rule 다시 읽음, 기준값: ' + r.threshold.toFixed(3);
     } catch(err) { $('notice').textContent = err.message; }
   };
   $('reset-roi').onclick = async () => {
     try {
       await requestJson('/api/roi', {method:'DELETE'});
       selected = null; drawSelection();
-      $('notice').textContent = 'ROI를 초기화했습니다. 다시 드래그하세요.';
+      $('notice').textContent = 'ROI 초기화 완료, 다시 선택';
     } catch(err) { $('notice').textContent = err.message; }
   };
 
@@ -204,12 +204,12 @@
         $('meaning').textContent = '병뚜껑 없음 (규칙 판정)';
       } else if (data.decision === 'CHECK') {
         status.textContent = '확인 필요'; status.className = 'check';
-        $('meaning').textContent = 'ROI 또는 윤곽선 검출을 확인하세요.';
+        $('meaning').textContent = 'ROI 또는 윤곽선 검출 확인 필요';
       } else {
         status.textContent = '대기';
         $('meaning').textContent = !data.rule_ready ? '기준 이미지 확인 필요'
           : data.camera_status !== 'ONLINE' ? '카메라 연결 확인 필요'
-          : 'ROI를 선택하세요.';
+          : 'ROI 선택 필요';
       }
       if (!data.rule_ready) $('notice').textContent = data.rule_error;
     } catch(err) {

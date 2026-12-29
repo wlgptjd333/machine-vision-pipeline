@@ -107,7 +107,7 @@ def crop_roi(image, roi):
         and 0 <= y1 < y2 <= height
     ):
         raise ValueError(
-            f"ROI가 이미지 범위를 벗어났습니다: {roi}"
+            f"ROI가 이미지 범위를 벗어남: {roi}"
         )
 
     cropped = image[
@@ -117,7 +117,7 @@ def crop_roi(image, roi):
 
     if cropped.size == 0:
         raise RuntimeError(
-            "OCR ROI가 비어 있습니다."
+            "OCR ROI가 비어 있음"
         )
 
     return cropped
@@ -237,12 +237,12 @@ def inspect_sample(file_name):
 
     if file_name not in list_samples():
         raise FileNotFoundError(
-            f"등록되지 않은 Sample입니다: {file_name}"
+            f"등록되지 않은 Sample: {file_name}"
         )
 
     if file_name not in labels:
         raise KeyError(
-            f"Label 정보가 없습니다: {file_name}"
+            f"Label 정보 없음: {file_name}"
         )
 
     roi_map = rules[
@@ -251,7 +251,7 @@ def inspect_sample(file_name):
 
     if file_name not in roi_map:
         raise KeyError(
-            f"ROI 정보가 없습니다: {file_name}"
+            f"ROI 정보 없음: {file_name}"
         )
 
 

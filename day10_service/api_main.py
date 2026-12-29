@@ -94,7 +94,7 @@ def sample_image(
     if file_name not in list_samples():
         raise HTTPException(
             status_code=404,
-            detail="등록되지 않은 Sample입니다.",
+            detail="등록되지 않은 Sample",
         )
 
     return FileResponse(
