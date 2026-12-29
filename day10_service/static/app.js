@@ -10,9 +10,9 @@ const finalResult = $("finalResult");
 let inspecting = false;
 
 const REASONS = {
-  NG_OCR_EMPTY: "OCR이 일련번호를 읽지 못했습니다.",
-  NG_FORMAT: "인식한 문자가 정해진 13자리 숫자 형식과 다릅니다.",
-  NG_EXPECTED_MISMATCH: "OCR 인식값과 제품의 기준 번호가 일치하지 않습니다.",
+  NG_OCR_EMPTY: "번호를 읽지 못했습니다.",
+  NG_FORMAT: "13자리 숫자가 아닙니다.",
+  NG_EXPECTED_MISMATCH: "읽은 번호가 기준 번호와 다릅니다.",
 };
 
 async function getJSON(url, options = {}) {
@@ -45,7 +45,7 @@ function statusMessage(code) {
 function humanReason(reasons) {
   return (Array.isArray(reasons) && reasons.length)
     ? reasons.map(statusMessage).join(" ")
-    : "모든 검사 조건을 통과했습니다.";
+    : "두 검사 모두 통과";
 }
 function setCheck(id, value) {
   const el = $(id);
@@ -133,8 +133,8 @@ function renderResult(data) {
   finalResult.className = `decision ${isOK ? "ok" : "ng"}`;
   $("decisionTitle").textContent = isOK ? "정상 OK" : "불량 NG";
   $("decisionDescription").textContent = isOK
-    ? "13자리 형식과 기준 번호가 모두 일치합니다."
-    : "형식 또는 기준 번호 검사에서 불일치가 발견되었습니다.";
+    ? "기준 번호와 같습니다."
+    : "기준 번호와 다릅니다.";
   const measurement = data.measurements || {};
   const read = String(measurement.ocr_text || "");
   const expected = String(measurement.expected_text || "");
