@@ -1,0 +1,22 @@
+# push · PR 마다 테스트를 돌린다. 테스트는 모델 · Tesseract · 사진을 쓰지 않아 무거운 패키지는 뺀다
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: grep -vE '^(torch|torchvision|matplotlib|pandas)==' requirements.txt > ci.txt && pip install -r ci.txt
+      - run: python -m pytest -q

@@ -10,9 +10,9 @@ const finalResult = $("finalResult");
 let inspecting = false;
 
 const REASONS = {
-  NG_OCR_EMPTY: "OCR이 일련번호를 읽지 못했습니다.",
-  NG_FORMAT: "인식한 문자가 정해진 13자리 숫자 형식과 다릅니다.",
-  NG_EXPECTED_MISMATCH: "OCR 인식값과 제품의 기준 번호가 일치하지 않습니다.",
+  NG_OCR_EMPTY: "번호 인식 실패",
+  NG_FORMAT: "13자리 숫자 아님",
+  NG_EXPECTED_MISMATCH: "기준 번호와 다른 번호",
 };
 
 async function getJSON(url, options = {}) {
@@ -45,7 +45,7 @@ function statusMessage(code) {
 function humanReason(reasons) {
   return (Array.isArray(reasons) && reasons.length)
     ? reasons.map(statusMessage).join(" ")
-    : "모든 검사 조건을 통과했습니다.";
+    : "두 검사 모두 통과";
 }
 function setCheck(id, value) {
   const el = $(id);
@@ -57,7 +57,7 @@ function setCheck(id, value) {
     el.className = `check-status ${value ? "pass" : "fail"}`;
   }
 }
-function renderWaiting(message = "검사할 제품을 선택하고 버튼을 누르세요.") {
+function renderWaiting(message = "제품 선택 후 검사") {
   finalResult.className = "decision waiting";
   $("decisionTitle").textContent = "검사 대기";
   $("decisionDescription").textContent = message;
@@ -65,20 +65,20 @@ function renderWaiting(message = "검사할 제품을 선택하고 버튼을 누
   $("expectedText").textContent = "-";
   setCheck("patternStatus", null);
   setCheck("matchStatus", null);
-  $("reasonText").textContent = "검사 완료 후 판정 이유가 표시됩니다.";
+  $("reasonText").textContent = "판정 이유 없음";
   $("reasonCode").textContent = "";
   ["ruleVersion", "serviceVersion", "requestId", "inspectedAt"].forEach((id) => $(id).textContent = "-");
 }
 function renderError(message) {
   finalResult.className = "decision waiting";
   $("decisionTitle").textContent = "요청 오류";
-  $("decisionDescription").textContent = "서버에서 검사를 완료하지 못했습니다.";
+  $("decisionDescription").textContent = "서버에서 검사 실패";
   $("reasonText").textContent = message;
-  $("reasonCode").textContent = "검사 결과의 NG 판정과는 다릅니다.";
+  $("reasonCode").textContent = "NG 판정과는 다름";
 }
 function displaySelectedSample() {
   const fileName = sampleSelect.value;
-  renderWaiting(fileName ? "'선택 이미지 검사'를 누르면 OCR 검사를 실행합니다." : undefined);
+  renderWaiting(fileName ? "'선택 이미지 검사'로 시작" : undefined);
   $("selectedFileName").textContent = fileName || "선택된 이미지 없음";
   $("previewPlaceholder").hidden = Boolean(fileName);
   previewImage.hidden = true;
@@ -93,7 +93,7 @@ function displaySelectedSample() {
 previewImage.addEventListener("load", () => { previewImage.hidden = false; });
 previewImage.addEventListener("error", () => {
   previewImage.hidden = true;
-  $("previewPlaceholder").textContent = "이미지 미리보기를 불러올 수 없습니다.";
+  $("previewPlaceholder").textContent = "미리보기 불러오기 실패";
   $("previewPlaceholder").hidden = false;
 });
 sampleSelect.addEventListener("change", displaySelectedSample);
@@ -104,7 +104,7 @@ async function loadSamples() {
   sampleSelect.replaceChildren();
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = samples.length ? "검사 이미지를 선택하세요" : "사용 가능한 샘플이 없습니다";
+  placeholder.textContent = samples.length ? "검사 이미지 선택" : "샘플 없음";
   sampleSelect.appendChild(placeholder);
   for (const fileName of samples) {
     const option = document.createElement("option");
@@ -112,7 +112,7 @@ async function loadSamples() {
     option.textContent = fileName;
     sampleSelect.appendChild(option);
   }
-  // 기존 화면처럼 첫 이미지가 미리 보이지만, 검사하기 전에는 판정하지 않습니다.
+  // 기존 화면처럼 첫 이미지가 미리 보이지만, 검사하기 전에는 판정하지 않는다.
   if (samples.length) sampleSelect.value = samples[0];
   displaySelectedSample();
 }
@@ -133,8 +133,8 @@ function renderResult(data) {
   finalResult.className = `decision ${isOK ? "ok" : "ng"}`;
   $("decisionTitle").textContent = isOK ? "정상 OK" : "불량 NG";
   $("decisionDescription").textContent = isOK
-    ? "13자리 형식과 기준 번호가 모두 일치합니다."
-    : "형식 또는 기준 번호 검사에서 불일치가 발견되었습니다.";
+    ? "기준 번호와 일치"
+    : "기준 번호와 불일치";
   const measurement = data.measurements || {};
   const read = String(measurement.ocr_text || "");
   const expected = String(measurement.expected_text || "");
@@ -162,7 +162,7 @@ async function runInspection() {
   clearNotice();
   finalResult.className = "decision waiting";
   $("decisionTitle").textContent = "OCR 분석 중";
-  $("decisionDescription").textContent = "선택한 이미지에서 일련번호를 읽고 비교하고 있습니다.";
+  $("decisionDescription").textContent = "일련번호 읽는 중";
   try {
     const data = await getJSON("/api/inspect", {
       method: "POST",
@@ -172,12 +172,12 @@ async function runInspection() {
     renderResult(data);
     const updates = await Promise.allSettled([loadStats(), loadHistory()]);
     if (updates.some((result) => result.status === "rejected")) {
-      showNotice("검사는 완료되었지만 통계 또는 이력을 불러오지 못했습니다. 새로고침 후 확인하세요.");
+      showNotice("검사 완료, 통계·이력 불러오기 실패 (새로고침 필요)");
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     renderError(message);
-    showNotice(`검사 요청을 처리하지 못했습니다: ${message}`);
+    showNotice(`검사 요청 실패: ${message}`);
   } finally {
     inspecting = false;
     sampleSelect.disabled = false;
@@ -214,7 +214,7 @@ async function loadHistory() {
   body.replaceChildren();
   if (!items.length) {
     const row = document.createElement("tr");
-    const cell = addCell(row, "아직 저장된 검사 이력이 없습니다.");
+    const cell = addCell(row, "검사 이력 없음");
     cell.colSpan = 4;
     body.appendChild(row);
     return;
@@ -242,13 +242,13 @@ async function init() {
   if (results[1].status === "rejected") {
     sampleSelect.replaceChildren();
     const errorOption = document.createElement("option");
-    errorOption.textContent = "이미지 목록을 가져오지 못했습니다";
+    errorOption.textContent = "이미지 목록 불러오기 실패";
     sampleSelect.appendChild(errorOption);
     inspectButton.disabled = true;
-    showNotice("이미지 목록을 불러오지 못했습니다. FastAPI 서버 실행 상태를 확인하세요.");
+    showNotice("이미지 목록 불러오기 실패 (FastAPI 서버 확인)");
   }
   if (results[2].status === "rejected" || results[3].status === "rejected") {
-    showNotice("통계 또는 검사 이력을 불러오지 못했습니다. 서버 연결을 확인하세요.");
+    showNotice("통계·검사 이력 불러오기 실패 (서버 연결 확인)");
   }
 }
 init();
