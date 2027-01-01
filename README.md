@@ -113,8 +113,10 @@ Template Matching은 원본 상태에서만 정확했고, SIFT + RANSAC + Homogr
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests/test_inspector.py -q
+python -m pytest -q
 ```
+
+테스트는 병뚜껑 규칙과 OCR 서비스의 판정 · 이유 · 이력을 본다. 인공 이미지와 정해 둔 글자를 쓰므로 카메라, Tesseract, 모델이 없어도 돈다.
 
 OCR에는 Tesseract가 따로 필요하다. 이미지와 데이터셋은 저장소에 없다. MVTec AD는 공식 사이트에서 받는다.
 
