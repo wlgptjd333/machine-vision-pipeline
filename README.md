@@ -1,5 +1,7 @@
 # Machine Vision Pipeline
 
+> 보관한 저장소. 이후 작업은 [vision-ai-lab](https://github.com/wlgptjd333/vision-ai-lab/tree/main/subject09_machinevision/rule_based)에서 이어진다.
+
 제조 라인 외관 검사를 OpenCV 규칙에서 시작해 특징점, OCR, 이상 탐지, Few-shot, 웹 서비스까지 단계별로 구현하고 비교. **기준값을 고정한 뒤 평가하고, 실패 원인까지 기록.**
 
 [결과](#결과) · [검사 서비스](#검사-서비스) · [방법별 정리](#방법별-정리) · [실행](#실행)
